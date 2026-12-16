@@ -1,0 +1,82 @@
+{
+  "_comment": "Snapshot of Arch package metadata from archlinux.org (2026-12-16). Covers the packages involved in the emby-server/skia-sharp transaction conflict.",
+  "emby-server": {
+    "depends": [
+      "aspnet-runtime-8.0",
+      "bash",
+      "dotnet-runtime-8.0",
+      "emby-ffmpeg",
+      "glibc",
+      "libgcc",
+      "libstdc++",
+      "libvips",
+      "skia-sharp2",
+      "sqlite"
+    ],
+    "files": []
+  },
+  "skia-sharp": {
+    "depends": [
+      "expat",
+      "fontconfig",
+      "freetype2",
+      "glibc",
+      "libheif",
+      "libjpeg-turbo",
+      "libpng",
+      "libstdc++",
+      "libwebp",
+      "vulkan-icd-loader",
+      "zlib"
+    ],
+    "files": [
+      "usr/lib/libSkiaSharp.so",
+      "usr/lib/libSkiaSharp.so.153",
+      "usr/lib/libSkiaSharp.so.153.1.0",
+      "usr/share/licenses/skia-sharp/LICENSE.md"
+    ]
+  },
+  "skia-sharp2": {
+    "depends": [
+      "expat",
+      "fontconfig",
+      "freetype2",
+      "glibc",
+      "libgcc",
+      "libheif",
+      "libjpeg-turbo",
+      "libpng",
+      "libstdc++",
+      "libwebp",
+      "zlib"
+    ],
+    "files": [
+      "usr/lib/libSkiaSharp.so",
+      "usr/lib/libSkiaSharp.so.88",
+      "usr/lib/libSkiaSharp.so.88.9.0",
+      "usr/share/licenses/skia-sharp2/LICENSE.md"
+    ]
+  },
+  "dotnet-runtime": {
+    "depends": [
+      "dotnet-host",
+      "glibc",
+      "icu",
+      "krb5",
+      "libgcc",
+      "libstdc++",
+      "libunwind",
+      "openssl-3",
+      "zlib"
+    ],
+    "files": []
+  },
+  "sqlite": {
+    "depends": [
+      "glibc",
+      "readline",
+      "zlib"
+    ],
+    "files": []
+  }
+}

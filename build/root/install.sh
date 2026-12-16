@@ -31,7 +31,7 @@ if [[ -z "${TARGETARCH}" ]]; then
 fi
 
 # write APPNAME and RELEASETAG to file to record the app name and release tag used to build the image
-echo -e "export APPNAME=${APPNAME}\nexport IMAGE_RELEASE_TAG=${RELEASETAG}\n" >> '/etc/image-build-info'
+echo -e "export APPNAME=${APPNAME}\nexport IMAGE_RELEASE_TAG=${RELEASETAG}\n" >>'/etc/image-build-info'
 
 # ensure we have the latest builds scripts
 refresh.sh
@@ -40,10 +40,12 @@ refresh.sh
 ####
 
 # call pacman db and package updater script
+# upd.sh is provided at runtime by the arch-base image, so shellcheck cannot follow it
+# shellcheck source=/dev/null
 source upd.sh
 
 # define pacman packages
-pacman_packages="dotnet-runtime skia-sharp sqlite emby-server"
+pacman_packages="dotnet-runtime sqlite emby-server"
 
 # install compiled packages using pacman
 if [[ -n "${pacman_packages}" ]]; then
@@ -51,6 +53,8 @@ if [[ -n "${pacman_packages}" ]]; then
 	if [[ "${TARGETARCH}" == "arm64" ]]; then
 		pacman -Syu --noconfirm
 	fi
+	# word splitting is intentional: pacman_packages is a space separated list
+	# shellcheck disable=SC2086
 	pacman -S --needed $pacman_packages --noconfirm
 fi
 
@@ -65,14 +69,15 @@ mkdir -p /var/lib/emby
 install_paths="/usr/lib/emby-server,/var/lib/emby,/home/nobody"
 
 # split comma separated string into list for install paths
-IFS=',' read -ra install_paths_list <<< "${install_paths}"
+IFS=',' read -ra install_paths_list <<<"${install_paths}"
 
 # process install paths in the list
 for i in "${install_paths_list[@]}"; do
 
 	# confirm path(s) exist, if not then exit
 	if [[ ! -d "${i}" ]]; then
-		echo "[crit] Path '${i}' does not exist, exiting build process..." ; exit 1
+		echo "[crit] Path '${i}' does not exist, exiting build process..."
+		exit 1
 	fi
 
 done
@@ -81,10 +86,11 @@ done
 install_paths=$(echo "${install_paths}" | tr ',' ' ')
 
 # set permissions for container during build - Do NOT double quote variable for install_paths otherwise this will wrap space separated paths as a single string
+# shellcheck disable=SC2086
 chmod -R 775 ${install_paths}
 
 # In install.sh heredoc, replace the chown section:
-cat <<EOF > /tmp/permissions_heredoc
+cat <<EOF >/tmp/permissions_heredoc
 install_paths="${install_paths}"
 EOF
 
@@ -98,7 +104,7 @@ rm /tmp/permissions_heredoc
 # env vars
 ####
 
-cat <<'EOF' > /tmp/envvars_heredoc
+cat <<'EOF' >/tmp/envvars_heredoc
 
 # source in utility functions, need process_env_var
 source utils.sh
